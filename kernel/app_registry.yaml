@@ -1,0 +1,141 @@
+apps:
+  - id: sensor_hub
+    name: "Sensor Hub"
+    description: "Discover, register, and monitor ESP32 sensor nodes."
+    primary_agent_id: sensor_hub_agent
+    crew: iot_nexus
+    sector: iot
+
+  - id: data_logger
+    name: "Time-Series Logger"
+    description: "Configure time-series logging, retention and downsampling."
+    primary_agent_id: data_logger_agent
+    crew: data_miner
+    sector: iot
+
+  - id: vision_watchtower
+    name: "Vision Watchtower"
+    description: "Manage cameras and GPU-powered real-time video analytics."
+    primary_agent_id: vision_agent
+    crew: data_miner
+    sector: vision
+
+  - id: media_orchestrator
+    name: "Media Orchestrator"
+    description: "QoS and routing for OTT/media endpoints."
+    primary_agent_id: media_qos_agent
+    crew: devops
+    sector: media
+
+  - id: audio_console
+    name: "Audio Console"
+    description: "Speech recognition, wake words, and voice command routing."
+    primary_agent_id: voice_agent
+    crew: overseer
+    sector: audio
+
+  - id: vision_classifier
+    name: "Vision Classifier"
+    description: "Image recognition and CV pipelines for cameras and sensors."
+    primary_agent_id: cv_classifier_agent
+    crew: data_miner
+    sector: vision
+
+  - id: mesh_manager
+    name: "Mesh Manager"
+    description: "Topology and routing management for ESP32 mesh networks."
+    primary_agent_id: mesh_routing_agent
+    crew: iot_nexus
+    sector: networking
+
+  - id: homebrain
+    name: "HomeBrain"
+    description: "Scenes, schedules, and automations for home environments."
+    primary_agent_id: home_automation_agent
+    crew: iot_nexus
+    sector: home
+
+  - id: building_console
+    name: "Building Console"
+    description: "HVAC, lighting, occupancy, and energy optimization."
+    primary_agent_id: smart_building_agent
+    crew: devops
+    sector: building
+
+  - id: industrial_control
+    name: "Industrial Control"
+    description: "PLC monitoring, alarms, and maintenance workflows."
+    primary_agent_id: industrial_agent
+    crew: devops
+    sector: industrial
+
+  - id: farm_architect
+    name: "Farm Architect"
+    description: "Irrigation, fertigation, and microclimate control."
+    primary_agent_id: agri_agent
+    crew: iot_nexus
+    sector: agriculture
+
+  - id: care_monitor
+    name: "Care Monitor"
+    description: "Vitals streams and patient/device dashboards."
+    primary_agent_id: healthcare_agent
+    crew: overseer
+    sector: healthcare
+
+  - id: wearables_studio
+    name: "Wearables Studio"
+    description: "Telemetry and behavior for Wi-Fi enabled toys and wearables."
+    primary_agent_id: wearables_agent
+    crew: iot_nexus
+    sector: wearables
+
+  - id: retail_ops
+    name: "Retail Ops"
+    description: "Cold-chain sensors, footfall, and queue monitoring."
+    primary_agent_id: retail_agent
+    crew: data_miner
+    sector: retail
+
+  - id: automation_maturity_coach
+    name: "Automation Maturity Coach"
+    description: "Guides teams through the 5 stages of IT automation maturity and designs step-by-step roadmaps using Ansible-style practices."
+    primary_agent_id: automation_coach_agent
+    crew: overseer
+    sector: automation
+
+  - id: network_automation
+    name: "Network Automation"
+    description: "Manage network controllers, firewalls, routers, switches, load balancers, and access points with compliant, event-driven automation."
+    primary_agent_id: network_automation_agent
+    crew: devops
+    sector: network
+
+  - id: app_delivery
+    name: "Application Delivery"
+    description: "Manage Infrastructure as Code, GitOps workflows, deployments, and rollbacks across on-prem and cloud environments."
+    primary_agent_id: app_delivery_agent
+    crew: devops
+    sector: app_delivery
+
+  - id: virtualization_ops
+    name: "Virtualization & HPC Ops"
+    description: "Manage bare-metal, virtualization layers, hypervisors, and HPC clusters with configuration drift control and business continuity."
+    primary_agent_id: virtualization_agent
+    crew: devops
+    sector: virtualization
+
+  - id: aiops_console
+    name: "AIOps Console"
+    description: "Initiate event-driven automation, root-cause analysis, self-healing workflows, and ticket enrichment from observability signals."
+    primary_agent_id: aiops_agent
+    crew: devops
+    sector: aiops
+
+  - id: chiefboard
+    name: "ChiefBoard"
+    description: "Agents-only forum where Auto Chief crews propose plans, share observations, and record decisions."
+    primary_agent_id: forum_agent
+    crew: overseer
+    sector: meta
+

@@ -1,0 +1,84 @@
+# Atlas Link AI - App + LocalAI (cloud / Hetzner)
+# Run: docker compose up -d
+# This stack runs both the FastAPI app and LocalAI on the same server.
+# App: http://localhost:8000
+
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: atlas-link-vllm
+    command: >
+      --model meta-llama/Meta-Llama-3-8B-Instruct
+      --host 0.0.0.0
+      --port 8000
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: atlas-link-ai
+    environment:
+      LLM_BACKEND: vllm
+      VLLM_BASE_URL: http://vllm:8000/v1
+      VLLM_API_KEY: dummy-key
+      # vLLM model routing
+      VLLM_CHAT_MODEL: meta-llama-3-8b-instruct
+      VLLM_CONFIG_MODEL: meta-llama-3-8b-instruct
+      VLLM_EMBED_MODEL: all-minilm
+      DATABASE_URL: postgresql://autocheif:autocheif_password@db:5432/autocheif_os
+      APP_HOSTING_BASE_URL: http://localhost:8000
+      # Observability
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_SERVICE_NAME: atlas-link-ai-app
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db
+      - redis
+      - mqtt
+      - otel-collector
+      - vllm
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: atlas-link-db
+    environment:
+      POSTGRES_USER: autocheif
+      POSTGRES_PASSWORD: autocheif_password
+      POSTGRES_DB: autocheif_os
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: atlas-link-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: atlas-link-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    restart: unless-stopped
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: atlas-link-otel
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./infra/otel-collector-config.yaml:/etc/otel-collector-config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
